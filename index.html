@@ -31,12 +31,11 @@
 
         .button-container {
             position: absolute;
-            /* Dit plaatst de vinkjes precies over het onderste roze vlak */
             bottom: 5%; 
             left: 50%;
             transform: translateX(-50%);
             display: flex;
-            gap: 60px; /* Afstand tussen de twee vinkjes */
+            gap: 60px;
         }
 
         .check-button {
@@ -81,6 +80,10 @@
 </head>
 <body>
 
+<audio id="mySong">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
 <div class="container">
     <img src="valentine.png" alt="Valentine Moodboard" class="moodboard">
 
@@ -94,10 +97,13 @@
 
 <script>
     function celebrate() {
+        // Play the music
+        const song = document.getElementById('mySong');
+        song.play();
+
         const msg = document.getElementById('message');
         msg.style.display = 'block';
         
-        // Verander de tekst tijdelijk voor extra effect
         setTimeout(() => {
             alert("I love you Xyzae ❤️");
             msg.style.display = 'none';
