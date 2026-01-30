@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Proposal</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #fce4ec;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .container {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+        }
+
+        .moodboard {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .button-container {
+            position: absolute;
+            /* Dit plaatst de vinkjes precies over het onderste roze vlak */
+            bottom: 5%; 
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 60px; /* Afstand tussen de twee vinkjes */
+        }
+
+        .check-button {
+            background: white;
+            border: 3px solid #ff4081;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            font-size: 28px;
+            color: #ff4081;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .check-button:hover {
+            transform: scale(1.2) rotate(10deg);
+            background-color: #ff4081;
+            color: white;
+        }
+
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8rem;
+            z-index: 100;
+            pointer-events: none;
+            animation: pop 0.5s ease-out;
+        }
+
+        @keyframes pop {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img src="valentine.png" alt="Valentine Moodboard" class="moodboard">
+
+    <div class="button-container">
+        <button class="check-button" onclick="celebrate()">✓</button>
+        <button class="check-button" onclick="celebrate()">✓</button>
+    </div>
+</div>
+
+<div id="message" class="celebration">❤️</div>
+
+<script>
+    function celebrate() {
+        const msg = document.getElementById('message');
+        msg.style.display = 'block';
+        
+        // Verander de tekst tijdelijk voor extra effect
+        setTimeout(() => {
+            alert("I love you Xyzae ❤️");
+            msg.style.display = 'none';
+        }, 500);
+    }
+</script>
+
+</body>
+</html>
